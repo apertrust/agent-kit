@@ -20,13 +20,15 @@
 #
 #   tools/check-paths.sh CHECKOUT
 #
-# A path is any word with a slash whose first element is a top-level folder of
-# the checkout (docs/, crates/, tools/, data/ ...), or one of its root files
-# (AGENTS.md, Cargo.toml ...), in prose, code spans or code blocks alike.
-# Placeholders (<name>, {a,b}, globs, "...") end a path: `crates/op/<id>/src`
-# must at least have crates/op/. Paths of other trees that share a first
-# element are skipped where the kit names them: darktable's data/kernels/ and
-# rawler's data/cameras/. Any other such path is reported; read the list.
+# A path is any word with a slash whose first element is a top-level name the
+# checkout's git tree holds (docs/, crates/, tools/, AGENTS.md, Cargo.toml ...),
+# in prose, code spans or code blocks alike. Placeholders (<name>, {a,b}, globs,
+# "...") end a path: `crates/op/<id>/src` must at least have crates/op/. A path
+# the checkout's .gitignore covers is skipped: it exists only on some machines
+# or after an install (AGENTS.local.md, test-images/, .claude/skills/). Paths of
+# other trees that share a first element are skipped where the kit names them:
+# darktable's data/kernels/ and rawler's data/cameras/. Any other such path is
+# reported; read the list.
 set -eu
 
 [ $# -eq 1 ] && [ -d "$1" ] || {
@@ -37,12 +39,19 @@ checkout=$(cd "$1" && pwd -P)
 kit=$(cd "$(dirname "$0")/.." && pwd -P)
 
 words=$(mktemp)
-trap 'rm -f "$words"' EXIT
+top=$(mktemp)
+trap 'rm -f "$words" "$top"' EXIT
+
+# The checkout's top-level names, as its git tree holds them.
+git -C "$checkout" ls-tree --name-only HEAD >"$top" || {
+    echo "not a git checkout: $checkout" >&2
+    exit 2
+}
 
 # Every candidate word in the kit's Markdown files, one per line with its file.
 find "$kit/skills" "$kit/agents" "$kit/commands" -name '*.md' | sort |
     while read -r file; do
-        grep -oE '[A-Za-z0-9_.<>{}*…-]+(/[A-Za-z0-9_.<>{}*…,-]+)+|[A-Za-z0-9_.-]+\.(md|toml|lock|json)' "$file" |
+        grep -oE '[A-Za-z0-9_.<>{}*…-]+(/[A-Za-z0-9_.<>{}*…,-]+)+|[A-Za-z0-9_.-]+\.(md|toml|lock|json|yaml|yml)' "$file" |
             while read -r word; do
                 printf '%s\t%s\n' "${file#"$kit"/}" "$word"
             done
@@ -57,14 +66,8 @@ report() {
 }
 
 while IFS="$(printf '\t')" read -r file word; do
-    # The first path element must be something the checkout has, or a root file name.
-    first=${word%%/*}
-    case $first in
-    docs | crates | tools | data | external | test-images | .claude | .github) ;;
-    AGENTS.md | AGENTS.local.md | CLAUDE.md | CLAUDE.local.md | README.md | CREDITS.md | \
-        Cargo.toml | Cargo.lock | deny.toml | rust-toolchain.toml | kittest.toml | .mcp.json) ;;
-    *) continue ;;
-    esac
+    # The first path element must be a top-level name of the checkout.
+    grep -Fxq -- "${word%%/*}" "$top" || continue
     # Other projects' paths that the kit names on purpose.
     case $word in
     data/kernels | data/kernels/* | data/cameras | data/cameras/*) continue ;;
@@ -73,6 +76,8 @@ while IFS="$(printf '\t')" read -r file word; do
     path=$(printf '%s' "$word" | sed 's/[<{*].*$//; s/…$//; s/[,;:.)]*$//')
     path=${path%/}
     [ -n "$path" ] || continue
+    # What the checkout ignores is not in every checkout.
+    git -C "$checkout" check-ignore -q -- "$path" && continue
     checked=$((checked + 1))
     [ -e "$checkout/$path" ] || report "$file" "$word"
 done <"$words"

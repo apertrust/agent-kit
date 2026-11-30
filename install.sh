@@ -110,6 +110,9 @@ version=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' \
 commit=$(git -C "$kit" rev-parse --short HEAD 2>/dev/null || true)
 version=${version:-unknown}
 commit=${commit:-unknown}
+# The kit's version the checkout's AGENTS.md names ("version X.Y.Z for this checkout").
+expected=$(sed -n 's/.*version \([0-9][0-9.]*[0-9]\) for this checkout.*/\1/p' \
+    "$checkout/AGENTS.md" 2>/dev/null | head -n 1)
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
@@ -368,4 +371,7 @@ if [ "$kimi" -eq 1 ]; then
 fi
 if [ "$codex" -eq 1 ]; then
     sync .codex
+fi
+if [ "$uninstall" -eq 0 ] && [ -n "$expected" ] && [ "$expected" != "$version" ]; then
+    echo "note: the checkout's AGENTS.md expects version $expected of the kit; this is $version"
 fi

@@ -28,24 +28,31 @@ maps them to native syntax and the capabilities that are available.
 
 - **Skills** hold reusable domain knowledge and procedures. Keep the common
   skills in the Agent Skills folder format (`name`, `description`, Markdown
-  body, and any relative references). All three harnesses can read this format.
+  body, and any relative references). Every harness in the table reads this
+  format. Agents and commands name a skill by its name, never by an installed
+  path, since the plugin install has no `.claude/skills/` folder.
 - **Agents** describe roles, their allowed work, and the handoff they return.
   Give each delegated task one deliverable and a clear file boundary. The
   caller remains responsible for combining results and checking completion.
 - **Isolation** is required when delegated workers edit the same repository.
   Use native worktree isolation where available; otherwise create a git
-  worktree and start the worker there. Keep dependent tasks sequential.
+  worktree and start the worker there. Keep dependent tasks sequential. The
+  main project's `.claude/settings.json` links the git-ignored `test-images/`
+  into Claude Code's worktrees; link it into a worktree made by hand too, or
+  the golden checks there skip.
 - **Resuming** is optional. Preserve the returned result and the user's answer
   in the next handoff if the harness cannot resume the same worker.
 - **Tools and permissions** are not fully portable. Claude Code and Kimi can
   express tool allowlists in agent front matter. Generated Codex agents inherit
   the active session's tools and permissions in this kit. Role instructions
   such as “read-only” therefore describe the required behaviour; they are not
-  an equally enforced permission boundary in all three harnesses.
+  an equally enforced permission boundary in the three harnesses that take
+  agents (Claude Code, Codex and Kimi Code).
 - **Hooks** are not part of the shared kit interface. The main project has
   Claude-specific hooks; the installer does not configure equivalent Codex or
-  Kimi hooks. When a hook provides an automatic check, the matching skill names
-  the same command to run manually when that hook is unavailable.
+  Kimi hooks. The README's "Not yet" section lists the commands they run, to
+  run by hand where they are unavailable, and the developer and tester agents
+  name every check CI runs.
 - **Commands** name workflows, not capabilities. Claude commands and Kimi
   flat skills can accept arguments; Codex commands are rendered as skill
   folders. The body should specify the task input and expected result, not
