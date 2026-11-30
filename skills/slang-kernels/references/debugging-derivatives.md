@@ -14,6 +14,8 @@ How the colorbalancergb `chroma_global` gap was found and fixed (the kernel spik
 | Forward and reverse disagree on some pixels | The generated derivative code is wrong for those pixels: a recomputed branch, a context field never saved, or a guard that one mode hits and the other does not |
 | The gap spreads evenly over all pixels | A missing or wrong term everywhere: a parameter's unit or scale, or the CPU setup's derivative not included |
 
+Change the step of the finite differences with `--step`, in each parameter's own units (`gradient CASE --step 1e-2`); without it a case takes 1e-3, or its own step from `ports::gradient_step` (`crates/golden/src/ports.rs`).
+
 Rerun on the synthetic sweep (`--synthetic`): it covers every hue, saturation past the gamut, and levels from deep shadow to above white, so the failing region shows up as coordinates ("hue 25°, saturation 1, level 0.18").
 
 ## Bisect the kernel by stage
@@ -47,4 +49,4 @@ A field of the context that is set only inside a branch, while `s_bwdProp` recom
 - **A real discontinuity or kink**: keep it if darktable has it, record it in the port spec's Gradients section, and plan the smooth approximation for the optimisation path.
 - **A Slang bug**: write a minimal repro for upstream, and work around it in the kernel meanwhile.
 
-Record what you found in the port spec and, if it is a new trap, in the `slang-kernels` skill.
+Record what you found in the port spec and, if it is a new trap, in the agent kit's `slang-kernels` skill, as a change to that repository.
