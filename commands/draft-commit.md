@@ -36,6 +36,7 @@ Draft a commit message for this change. $ARGUMENTS
 
 4. **Flag, don't fix**, above the message, anything that should not go into this commit:
    - unrelated changes mixed in: propose a split, with the files for each commit, each commit building on its own;
+   - code moved or renamed together with other changes: a move is a commit of its own that changes nothing else, so `git diff --color-moved` shows it whole (decision 119; AGENTS.md, "Code a person can read"); propose the split;
    - a `.slang` change without the matching change in `generated/`, files git should ignore (raws, models, `test-images/`), secrets, debugging leftovers;
    - whatever pre-commit's quick checks find on the changed files (`pre-commit run --files <changed files>`): licence headers, English literals in interface code, stale WGSL, formatting and the rest.
 5. **Output** the message in one fenced `markdown` block, ready to copy, and nothing more than a line about any flag. Never stage, commit or amend: the user commits.

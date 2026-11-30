@@ -11,6 +11,7 @@ Draft a pull request for the current branch. $ARGUMENTS
    - more than one control, one command or one feature in the pull request: propose the split;
    - a commit that may not build on its own: suggest checking each with `git rebase --exec 'cargo check --workspace --all-targets' origin/main`;
    - a commit that only fixes review, or only fixes another commit on the branch: it should be a fixup folded into the commit it fixes;
+   - more than about 300 lines of code added to `crates/app/src/main.rs` or `crates/engine/src/session.rs` (`git diff --numstat <base>...HEAD -- crates/app/src/main.rs crates/engine/src/session.rs`, the first column each file's added lines, of which only code counts) without the description saying why, or a size prompt passed with no reason (decision 119; AGENTS.md, "Code a person can read");
    - a commit without its `Signed-off-by:`, since the DCO asks one on every commit;
    - a pull request that changes only documentation (every file matched by `.github/docs-only-paths.txt`) but should run every check: suggest the `full-ci` label, and re-running the jobs after adding it, since a label starts no run.
 3. **Title**: like a commit subject (`/draft-commit`'s style): sentence case, no prefix, no full stop, at most 72 characters. For a single-commit branch, that commit's subject.
