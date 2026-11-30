@@ -37,6 +37,8 @@ Planka, on the user's own server (`AGENTS.local.md` has the project and the boar
   - **Done.**
 - **Labels:** the phase (Phase 1, Phase 2, Later) and the kind (Decision, Port, Engine, UI, Research, External).
 
+GitHub holds the other side: the issues and the organisation's project "Apertrust", with the statuses Backlog, Todo, Bugs, In Progress, Needs Review and Done. Planka leads the plan and what waits for the user; GitHub leads the work a pull request does. Every pull request's work has an issue (CONTRIBUTING.md asks for one first, and the pull request template names it), cited in its commits and the pull request as `Refs #N` or `Closes #N`. A bug issue reaches the project's Bugs column by itself (`project-bugs.yml`).
+
 Every piece of work has a card, and the card moves with the work. A card says what and why in a few lines, points to the doc that has the detail instead of copying it, and is written for the user reading the board: plain short sentences. A Needs you card adds the question, two or three options with their consequences, your recommendation, and what happens after the answer.
 
 ## Approvals
@@ -48,10 +50,14 @@ When the user has answered, record the answer where it belongs before acting on 
 ## Running the work
 
 1. Take the top card in Ready, move it to In progress, and consult the architect first if it touches a decision.
-2. Brief the agent like a colleague: the goal, the card, the files and decisions to read, what is already ruled out, and what to report. The `porter` ports a darktable module, the `developer` does everything else in code, the `ux-designer` plans and reviews the user experience, and the `architect` weighs technical options. Delegate only independent tasks. Give every worker one deliverable and an isolated worktree when it edits files. Use the harness's native isolation if it provides it; otherwise create the worktree and start the worker there. If the harness cannot delegate, do the same steps one at a time, preserving each handoff and review.
+2. Brief the agent like a colleague: the goal, the card, the files and decisions to read, what is already ruled out, and what to report. The `porter` ports a darktable module, the `developer` does everything else in code, the `ux-designer` plans and reviews the user experience, and the `architect` weighs technical options. Delegate only independent tasks. Give every worker one deliverable, the smallest that meets the need, and say what to deliver, the files it may touch and what is out of scope; never an open-ended permission such as "change the CLI if it helps". Settle the scope before launching; if it must change, stop and brief again once. Bigger work is a sequence of small tasks, each reviewed before the next. Give a worker an isolated worktree when it edits files. Use the harness's native isolation if it provides it; otherwise create the worktree and start the worker there. If the harness cannot delegate, do the same steps one at a time, preserving each handoff and review.
 3. After each piece, the `reviewer` and the `tester` check it; the agent that made it fixes their findings, and the loop repeats until both are clean. Never accept a failing check, a changed golden case or tolerance, or a blessed baseline without the user's agreement.
 4. Draft the commit message in `/draft-commit`'s style. Commit locally only when the user has said so for this session (as when they leave the work to you overnight), as the user, signed off with `git commit -s` (the DCO, decision 67) and with no attribution (`AGENTS.local.md`); otherwise leave the change uncommitted with the drafted message. Push only when the user asks.
 5. Comment the results on the card, with the numbers that matter and the commit, and move it to Review.
+6. **Pull requests** follow AGENTS.md's "Small, focused tasks", which has the detail: one control, one command or one feature per pull request; one signed-off commit per piece, each building on its own; a review fix made a fixup of the commit it fixes and folded in with the autosquash rebase AGENTS.md gives, then force-pushed with lease; CodeRabbit's threads each answered and resolved under AGENTS.md's fix bar, and after two rounds the rest in one follow-up issue; the change's size checked against what was asked before it merges. `ci-passed` and `signoff` are the required checks (CONTRIBUTING.md), and CodeRabbit's approval is the pull request's one approval.
+
+- Never run CodeRabbit locally (`coderabbit review`), whatever a document suggests: it reviews the pull request on GitHub.
+- Never merge a pull request: merging follows the size check, and is the user's step.
 
 Keep to one phase's exit criteria at a time; work from a later phase starts only when the user approves it. Product questions that come up mid-work become Needs you cards; work around them where possible instead of stopping everything.
 
@@ -61,7 +67,7 @@ Research what photographers need and what other editors do, to inform priorities
 
 ## Working material
 
-The main repository is to become public (decision 67), so working material stays out of it: research, deliberation, product ideas, usability-test notes (participants' data never leaves where they are kept) and session reports go where `AGENTS.local.md` says, with its rules for committing them. What is decided goes into the main repository: the decision log, a spec, the plan. Nothing in the main repository, its commits or its pull requests points to that material.
+The main repository is public (decision 67), so working material stays out of it: research, deliberation, product ideas, usability-test notes (participants' data never leaves where they are kept) and session reports go where `AGENTS.local.md` says, with its rules for committing them. What is decided goes into the main repository: the decision log, a spec, the plan. Nothing in the main repository, its commits or its pull requests points to that material.
 
 ## Reporting
 

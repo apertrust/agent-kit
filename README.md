@@ -1,6 +1,6 @@
 # Apertrust agent kit
 
-Skills, agents and commands for working on [Apertrust](https://github.com/apertrust/apertrust) with AI coding agents. Apertrust is a free, non-destructive, cross-platform raw photo editor: darktable's processing, reimplemented on the GPU.
+Skills, agents and commands for working on [Apertrust](https://github.com/apertrust/apertrust) with AI coding agents. Apertrust is a free, non-destructive, cross-platform raw photo editor, in Rust on the GPU, that builds on darktable's colour science, migrated first and then evolved on its own.
 
 The kit is optional help. Nothing in the main repository turns it on, and you choose whether to install it; the rules every contribution must meet are in the main repository's `AGENTS.md`, and CI and review check them whatever you use.
 
@@ -39,6 +39,8 @@ Kimi Code reads the shared skills and adapted Markdown agents from `.kimi-code/`
 ## Install
 
 Pick one way. Nothing is installed unless you do this, and nothing the kit installs is a symbolic link.
+
+The main repository's `AGENTS.md` names the kit version its checkout expects ("version X.Y.Z for this checkout", under Project skills). The plugin shows its version in `/plugin`; a copy install writes it in the first line of each manifest, and `install.sh` notes when it differs from the checkout's.
 
 ### Claude Code, as a plugin (recommended)
 
@@ -133,7 +135,12 @@ The kit adds [DeepWiki](https://deepwiki.com)'s public MCP server, which answers
 
 The agents and commands for opencode and Copilot are not there yet: those harnesses get the skills only.
 
-Claude-specific hooks in the Apertrust checkout are not installed for Codex or Kimi. The skills name the same manual checks so the work can follow the same quality gates when those hooks are unavailable.
+The Apertrust checkout's hooks are Claude Code's (its `AGENTS.md`, Hooks), and the installer sets up nothing like them for Codex or Kimi. Without them, run by hand what they run:
+
+- after editing Rust, `cargo fmt --all`; after editing a `.slang` file, `tools/build-kernels.sh`;
+- at the end of a piece of work, `pre-commit run --files <changed files>`; where Rust, the kernels, the engine or the golden harness changed, `tools/clippy.sh`, then the golden checks, `apertrust-golden run` and `gradient` where `APERTRUST_TEST_IMAGES` is set, otherwise `gradient --synthetic`.
+
+The developer and tester agents name the full set of checks CI runs.
 
 ## Checking the kit against the repository
 
@@ -149,7 +156,7 @@ It exits with a non-zero status if it finds any. It skips the other projects' pa
 
 The kit helps you meet the project's rules. It does not replace them. The main repository's `AGENTS.md` holds the rules that every contribution must meet, with the kit or without it. Read it first. Whoever sends a change is accountable for every line of it and must be able to explain it, however it was written.
 
-"Decision N" in the skills and agents refers to decision N of the main repository: the file `docs/decisions/NNNN-*.md`, listed in `docs/decisions/README.md`, with the question, the options, what was chosen and why. The kit is used from a checkout of the main repository, where those files are, so read the decision before changing a rule it explains.
+"Decision N" in the skills and agents refers to decision N of the main repository: the file `docs/decisions/NNNN-*.md`, listed in `docs/decisions/README.md`, with the question, the options, what was chosen and why. The kit is used from a checkout of the main repository, where those files are, so read the decision before changing a rule it explains. A record wholly replaced by a later one is a stub naming its successor (decision 66); a decision still in an open pull request has no file on main yet.
 
 ## Licence and contributions
 
