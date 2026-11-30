@@ -23,6 +23,8 @@ cargo test --workspace
 
 For uncommitted changes, give pre-commit `--all-files` in place of the two refs. The manual stage runs every hook of `.pre-commit-config.yaml`: the licence headers, interface strings, Windows paths, build scripts' cfgs, crate dependencies, documentation paths, `CREDITS.md`, typos, shellcheck, actionlint, the kernels, cargo-deny when a manifest or `deny.toml` changed, clippy for Linux, Windows and macOS (`tools/clippy.sh --all`) and the API docs. Its fixers would rewrite files in place, so `SKIP` leaves them out, and `cargo fmt --all --check` and `git diff --check` report what they would fix. pre-commit installs the tools it runs on its first run; if pre-commit itself is missing, say so and run `tools/clippy.sh --all` and `tools/check-license-headers.sh` instead.
 
+The `code-size` hook (`tools/check-code-size.py`, decision 119) fails a file, struct or inline test module past its size prompt with no reason in `.github/code-size.toml`, and an entry no longer needed; clippy's `too_many_lines` fails a function over 150 lines with no `#[expect(…, reason = …)]`. Report what they list, with the counts; never add a reason or an entry yourself.
+
 When any `slang/` or `generated/` directory changed (an operation's in `crates/op/`, the engine's, or the libraries in `apertrust-color` and `apertrust-plugin`): run `tools/build-kernels.sh --check`. It compiles into a temporary directory and lists every generated file that is stale or has no source, leaving the tree untouched: report what it lists.
 
 When a darktable port's kernel, its setup in `crates/op/<module>/src/`, `ports.rs` or its case changed, for each affected case in `crates/golden/src/cases.rs`:
