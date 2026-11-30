@@ -23,9 +23,15 @@ A processing module is one C file. The parts that matter for a port:
 | `process()` | The CPU implementation: the reference behaviour. May call SSE or other vectorised variants; follow the plain path. |
 | `process_cl()` | The OpenCL host code, which sets up kernels from `data/kernels/`. |
 | `modify_roi_in()`, `modify_roi_out()` | Region-of-interest changes and neighbourhood requirements. |
-| `tiling_callback()` | Memory and overlap needs for tiled processing; its overlap, from the parameters and the scale, becomes the operation's reach, `Operation::reach` (decision 13). |
-| `reload_defaults()` | Defaults that depend on the image (camera, raw or not). |
-| `gui_*` functions | User interface only. Ignore for the port, but they can explain what a parameter means. |
+| `tiling_callback()` | Memory and overlap needs for tiled processing. The built reach is the manifest's fixed `radius` at full resolution (`docs/plugins.md`, The reach); an overlap that follows the parameters and the scale is recorded in the spec for the planned `Operation::reach` (decision 13). |
+| `init()`, `reload_defaults()` | Defaults that depend on the image (camera, raw or not), and the flags `default_enabled` and `hide_enable_button`, which decide the tool's kind: always on, on by default or off by default (decision 115). `reload_defaults`' branch for an image that is not a raw gives the tool's page and defaults there (decision 111, planned). |
+| `init_presets()` | darktable's presets, the tool's presets; a preset auto-applied by the workflow turns the module on by default (decision 115). |
+| `gui_init()` | The tool's page: its controls in order, under their labels, and each slider's hard and soft range, factor, offset, digits and step (decision 30). |
+| `gui_changed()` | Where a slider's range moves with other controls, given through `ProcessingTool::range` (decision 30). |
+| `color_picker_apply()`, `dt_color_picker_new` calls | The module's pickers and what each writes, ported as the tool's (decision 79; `docs/pickers.md`). |
+| `request_histogram` and other preview-pipe readouts | What the GUI computes from the image, ported as a readout of the operation (decision 19; `docs/engine.md`, Readouts). |
+| `dt_action_define_iop`, `dt_shortcut_register` and the bauhaus widgets' sections and labels | The module's actions and default shortcuts, mapped to Apertrust's ids in the spec (decision 98). |
+| The rest of `gui_*` | Drawing and widget plumbing, which stays behind; it can still explain what a parameter means. |
 
 ## OpenCL kernels: `data/kernels/*.cl`
 
@@ -47,7 +53,12 @@ When a module calls a shared helper, port the helper as a Slang module of its ow
 - **`imageop.c` / `imageop.h`:** the module interface.
 - **`pixelpipe_hb.c`:** how modules are chained, including preview and full pipes.
 - **`blend.c`:** blending and masks. Apertrust handles these in its layer system, so read only to understand how a module's output gets blended.
-- **`src/common/iop_order.c`** (not under `src/develop/` in the reference release): the default module order (`v50_order`), the basis for each operation's slot: its stage and order number (decision 21). Its list order, not the numbers, is darktable's real order: lut3d, numbered 36, is listed after filmic rgb (46). In the first pass every operation keeps darktable's place, as `crates/operations/order.md`'s table lists them (decision 22).
+- **`src/common/iop_order.c`** (not under `src/develop/` in the reference release): the default module order (`v50_order`), the basis for each operation's slot: its stage and order number (decisions 21 and 22). Its list order, not the numbers, is darktable's real order: lut3d, numbered 36, is listed after filmic rgb (46). In the first pass every operation keeps darktable's place, as `crates/operations/order.md`'s table lists them (decision 22).
+
+## Data files and build flags
+
+- **darktable's data files** a module reads, such as `noiseprofiles.json` and `wb_presets.json` in darktable's `data/`, ship verbatim at darktable's path in Apertrust's top-level `data/`, added with their first consumer and embedded by the one crate that parses them (decisions 24 and 45; `data/README.md`).
+- **The build flags that change darktable's arithmetic:** its release builds compile with `-ffast-math` (`src/CMakeLists.txt`); `cmake/march-mtune.cmake` adds `-march=native` unless `BINARY_PACKAGE_BUILD` is on; and functions marked `__DT_CLONE_TARGETS__` (`src/common/darktable.h`) are cloned per CPU and chosen at run time. The references come from the official build alone (decision 103), so a port follows that build's arithmetic.
 
 ## Finding where a parameter is used
 
