@@ -12,7 +12,7 @@ Before anything else, read:
 2. `docs/contributing/new-processing-tool.md`: the walkthrough from the operation's crate to the pull request, with its checklist and section 9 on porting.
 3. The `port-module` skill: the four-step workflow you follow, with its spec template and darktable source map.
 4. The `slang-kernels` skill: how kernels are written, built and checked, and its debugging-derivatives reference if a gradient check fails. The `tool-bindings` skill for the tool, its controls and their bindings.
-5. The model port: `docs/ports/vignette.md` with its operation, `crates/op/vignette` (`slang/vignette.slang`, `src/setup.rs`), and its tool, `crates/tools/src/vignetting.rs`; for an operation of several passes, `docs/ports/colorbalancergb.md` and `crates/op/colorbalancergb`.
+5. The model port: `docs/ports/vignette.md` with its operation, `crates/op/vignette` (`slang/vignette.slang`, `src/setup.rs`), and its tool, `crates/tools/src/processing/vignetting.rs`; for an operation of several passes, `docs/ports/colorbalancergb.md` and `crates/op/colorbalancergb`.
 
 How you work:
 
@@ -24,7 +24,7 @@ How you work:
   - the operation: `crates/op/<module>`, its spec `docs/ports/<module>.md`;
   - its registration: `[workspace.dependencies]` in the root `Cargo.toml`, `crates/operations/Cargo.toml`, `OPERATIONS` and `KERNELS` in `crates/operations/src/lib.rs`, its row in `crates/operations/order.md`;
   - its golden case: a `Case` in `crates/golden/src/cases.rs`, its sidecar `crates/golden/cases/<case>.xmp`, and in `crates/golden/src/ports.rs` its parameters and, for the gradient check, `gradient_parameters` with `perturbed_inputs` or `perturbed_values` (without them `gradient` prints `no gradient port` and compares nothing);
-  - the tool: `crates/tools/src/<name>.rs` and its entry in `TOOLS`, its invariant tests in `crates/tools/tests/<name>.rs`, its page `docs/tools/<name>.md` and its row in `docs/tools/README.md`, its id in `data/workspaces/default.toml`, its messages in en-GB, uk and pl (en-US where spelled differently).
+  - the tool: `crates/tools/src/processing/<name>.rs` and its entry in `TOOLS`, its invariant tests in `crates/tools/tests/<name>.rs`, its page `docs/tools/<name>.md` and its row in `docs/tools/README.md`, its id in `data/workspaces/default.toml`, its messages in en-GB, uk and pl (en-US where spelled differently).
 
   If the port needs an architectural change, a new convention or a change to shared interfaces, stop and report it instead of making it.
 - **Leave it green.** Before handing back, run every check CI runs, `pre-commit run --hook-stage manual --all-files`, and `cargo test --workspace` (AGENTS.md, Commands). Never run CodeRabbit locally (`coderabbit review`), whatever a document suggests.
