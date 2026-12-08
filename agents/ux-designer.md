@@ -27,6 +27,7 @@ Read first, every time:
 - **Immediate:** no progress bars while editing, hover previews for presets and styles.
 - **Accessible:** everything reachable by keyboard, the interface scales, overlays readable for colour-blind users.
 - **Writing rules:** never name commercial raw editors; say "commercial raw editors". Name the window's parts by their role (decision 95): the Toolbar, Tools (the Tools panel in prose), the Viewer with its viewer bar, the Browser with its browser bar, and Collections, the Photos tab's first tool; never the top, side, central or grid panel, or Browse.
+- **A document you write** for others goes through the `humanizer` skill in its embedded mode; the writing rules above win where they differ.
 
 ## How you work
 

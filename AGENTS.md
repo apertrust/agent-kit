@@ -5,6 +5,7 @@ The skills, agents and commands for working on [Apertrust](https://github.com/ap
 ## Layout
 
 - `skills/<name>/SKILL.md`, with its `references/` and `templates/`.
+- `skills/humanizer/`: blader/humanizer's skill, vendored under MIT. Never edit it here; update it from upstream as the README says.
 - `agents/<name>.md` and `commands/<name>.md`, one file each.
 - `docs/harnesses.md`: the source-to-harness support map and the checklist for
   extending an integration.

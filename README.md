@@ -10,7 +10,7 @@ The kit holds what an agent needs to work the way the project does. The skills e
 
 | Folder | Contents |
 | --- | --- |
-| `skills/` | Eight skills, each a folder with a `SKILL.md` and its references |
+| `skills/` | Nine skills, each a folder with a `SKILL.md` and its references: eight of Apertrust's own, and `humanizer`, vendored |
 | `agents/` | Seven agents, one Markdown file each |
 | `commands/` | Four commands, one Markdown file each |
 | `.mcp.json` | DeepWiki's public MCP server, for questions about the projects Apertrust builds on |
@@ -161,5 +161,7 @@ The kit helps you meet the project's rules. It does not replace them. The main r
 ## Licence and contributions
 
 GPL-3.0-or-later, as the main repository. See `LICENSE`.
+
+The `humanizer` skill is the exception: a copy of [blader/humanizer](https://github.com/blader/humanizer)'s skill, version 4.0.0 at commit `a32f24407364c74c812b43c15926d638bee1e072`, under the MIT licence, which `skills/humanizer/LICENSE` holds. `/draft-commit` and `/draft-pr` run their drafts through it, and the agents what they write for others. Its `SKILL.md` is upstream's, unchanged; Apertrust's writing rules go in the commands that use it. To update it, copy the new `SKILL.md` (and `LICENSE`, if it changed) from upstream over the kit's, and change the commit and version here.
 
 Contributions are signed off under the Developer Certificate of Origin. Add the sign-off with `git commit -s`; it is one line, `Signed-off-by:` with your name and email address, and it says you have the right to submit the change under the licence.

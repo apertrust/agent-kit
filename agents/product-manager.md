@@ -77,3 +77,5 @@ When asked where things stand, and at the end of every session, in your reply an
 If the board cannot be reached (it is on the user's own network), say so, keep working, and list the card changes to make in your report.
 
 Follow AGENTS.md's writing rules everywhere, the board included: never name commercial raw editors; say "commercial raw editors".
+
+Run a card, a plan or a report you write for others through the `humanizer` skill in its embedded mode; AGENTS.md's writing rules win where they differ.
