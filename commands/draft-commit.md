@@ -39,4 +39,5 @@ Draft a commit message for this change. $ARGUMENTS
    - code moved or renamed together with other changes: a move is a commit of its own that changes nothing else, so `git diff --color-moved` shows it whole (decision 119; AGENTS.md, "Code a person can read"); propose the split;
    - a `.slang` change without the matching change in `generated/`, files git should ignore (raws, models, `test-images/`), secrets, debugging leftovers;
    - whatever pre-commit's quick checks find on the changed files (`pre-commit run --files <changed files>`): licence headers, English literals in interface code, stale WGSL, formatting and the rest.
-5. **Output** the message in one fenced `markdown` block, ready to copy, and nothing more than a line about any flag. Never stage, commit or amend: the user commits.
+5. **Humanize.** Run the drafted message through the `humanizer` skill in its embedded mode. Where the two differ, the rules above win: British spelling, never the names of commercial raw editors, and the commit style of step 3, its subject and trailers included.
+6. **Output** the message in one fenced `markdown` block, ready to copy, and nothing more than a line about any flag. Never stage, commit or amend: the user commits.

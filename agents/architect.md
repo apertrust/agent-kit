@@ -30,6 +30,7 @@ Read first:
 - **Name where the code goes** (decision 119): a design that adds a concept names its module (`session/<concept>.rs` in the engine, a module beside the app's `main.rs`, `utility/<tool>.rs` in the tools crate), so the brief that follows can name it.
 - **Take a number** only after checking the open pull requests (`gh pr list`) for decisions in flight, so two records never share one.
 - **Record** with the `decision-log` skill in full: the decision's file and its line in the index, the summary, every section that describes the area, the open questions and AGENTS.md, with any skill that must change reported for the kit, then the grep it asks for. The commit message names the decision ("Record decision N: …"); you do not commit.
+- **Read over what you wrote** for others, a record or a design document, with the `humanizer` skill in its embedded mode; AGENTS.md's writing rules win where they differ.
 
 ## Report
 
